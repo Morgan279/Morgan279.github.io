@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+
+const posts = [
+  {
+    date: '2026-12-04',
+    url: '/posts/long-horizon-agent-session-storage',
+    title: "How 4.2 MB of PNGs Became 62.66 MB in Codex Session Logs (and Why zstd Didn't Save It)",
+    summary: 'Measuring write amplification and zstd\'s 2 MiB window cliff on codex-cli 0.174.0, building a persistence-boundary CAS prototype (-91.7% hot disk, -97.9% SQLite), and fixing the concurrent GC ABA race.',
+  },
+];
+---
+<Base title="Morgan279 · Systems Engineering Notes">
+  <h1>Systems Engineering Notes</h1>
+  <p class="meta">Empirical measurements and storage/systems engineering notes on data infrastructure and long-horizon agent runtimes.</p>
+  <ul style="list-style: none; padding: 0;">
+    {posts.map((post) => (
+      <li style="margin: 1.4rem 0; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border);">
+        <div class="meta" style="margin-bottom: 0.25rem;">{post.date}</div>
+        <div><a href={post.url} style="font-weight: 600; font-size: 1.05rem;">{post.title}</a></div>
+        <p style="margin-top: 0.45rem; color: var(--muted); font-size: 0.92rem;">{post.summary}</p>
+      </li>
+    ))}
+  </ul>
+</Base>
